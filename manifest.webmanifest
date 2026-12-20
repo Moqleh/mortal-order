@@ -1,1 +1,1 @@
-{"name":"Mortal Order Development Build","short_name":"MO Dev","start_url":"./","scope":"./","display":"standalone","background_color":"#171415","theme_color":"#171415","icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"MO · Mortal Order — Jordan Edition","short_name":"Mortal Order","start_url":"./","scope":"./","display":"standalone","background_color":"#090909","theme_color":"#090909","icons":[{"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"}]}
