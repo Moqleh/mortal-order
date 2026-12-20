@@ -1,6 +1,6 @@
 // Development shell only. Cache the current shell and successfully fetched same-origin assets.
-const CACHE='mo-s0-3.4.2-install-1';
-const BUILD_ASSETS=["./assets/index-BkZxZBuw.js","./assets/index-CbxpU2AC.css"];
+const CACHE='mo-s0-3.5.0-motion-1';
+const BUILD_ASSETS=["./assets/index-BbVXj41p.js","./assets/index-DKpafvft.css"];
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./art/mo-logo.webp','./art/fighters-atlas.webp',...BUILD_ASSETS];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mo-s0-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
