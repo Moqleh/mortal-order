@@ -1,13 +1,40 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#171415"><meta name="description" content="Mortal Order — Sprint 0 development build"><link rel="manifest" href="./manifest.webmanifest"><title>Mortal Order · Sprint 0</title>  <script type="module" crossorigin src="./assets/index-rYBXDDpa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DfOES4Qs.css">
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090a"><meta name="description" content="Mortal Order · Jordan Edition · Fighting game visual preview"><link rel="manifest" href="./manifest.webmanifest"><title>Mortal Order · Jordan Edition</title>  <script type="module" crossorigin src="./assets/index-BcGIdYUx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CTcAHKor.css">
 </head>
 <body><main id="app">
-<header><div><span class="mark">MO</span><div><h1>MORTAL ORDER</h1><p id="subtitle">JORDAN EDITION · SPRINT 0</p></div></div><div class="header-right"><span id="build">V3.3 / DEV</span><button id="language">العربية</button></div></header>
-<section class="board">
-<div class="hud"><div class="fighter first"><div><b id="aws">AWS</b><span id="p1round">○ ○</span></div><div class="health"><i id="p1hp"></i></div><div class="meter"><i id="p1meter"></i></div></div><div class="round"><b id="timer">90</b><small id="round">ROUND 1</small></div><div class="fighter second"><div><b id="sewar">SEWAR</b><span id="p2round">○ ○</span></div><div class="health"><i id="p2hp"></i></div><div class="meter"><i id="p2meter"></i></div></div></div>
-<div class="viewport"><canvas id="game" aria-label="Fighting arena"></canvas><div class="arena-tag"><span>01</span> <b id="arena">PETRA / BLOCKOUT</b></div><div id="overlay"><div class="overlay-panel"><p class="eyebrow" id="overlayLabel">LOCAL PLAYTEST</p><h2 id="overlayTitle">Enter the arena</h2><p id="overlayInfo">Development build. Placeholder fighters and arena.</p><div class="formrow"><label id="difficultyLabel" for="difficulty">Opponent</label><select id="difficulty"><option value="easy">CPU · Easy</option><option value="normal" selected>CPU · Normal</option><option value="hard">CPU · Hard</option><option value="local">Local · 2 players</option></select></div><button class="primary" id="start">START MATCH</button></div></div></div>
-<div class="toolbar"><div id="status"><span class="dot"></span> <span id="statusText">READY</span></div><div id="metrics">FPS — · DRAW —</div><div><button id="pause">Pause</button><button id="restart">Restart</button></div></div></section>
-<section id="touch" aria-label="Touch controls"><div class="cluster movement"><button data-input="1">◀</button><button data-input="2">▶</button><button data-input="4">↑</button><button data-input="8">»</button></div><div class="cluster attack"><button data-input="256">BLOCK</button><button data-input="16">L</button><button data-input="32">H</button><button data-input="64">S</button><button data-input="128">U</button></div></section>
-<section class="details"><div><h3 id="controlsTitle">Controls</h3><p id="controls1">P1: A / D move · W jump · Q dash · J light · K heavy · L special · I super · Shift block</p><p id="controls2">P2: ← / → move · ↑ jump · ↓ dash · 1 / 2 / 3 / 4 attacks · Enter block</p></div><div class="replay-box"><h3 id="replayTitle">Match trace</h3><p id="replayStatus">Local verification only · no online result</p><button id="replay" disabled>Verify & export replay</button><button id="importBtn">Import replay</button><input id="import" type="file" accept=".json,application/json" hidden></div></section>
-<footer id="footer">DEV PREVIEW · ORIGINAL BLOCKOUT ASSETS · NOT AN ALPHA RELEASE</footer>
+<header class="site-header"><a class="brand" href="./" aria-label="Mortal Order"><span class="mark">MO</span><span class="brand-text"><h1>MORTAL ORDER</h1><span id="subtitle">JORDAN EDITION</span></span></a><div class="header-right"><span id="build">V3.3 · VISUAL PREVIEW</span><button id="language">العربية</button></div></header>
+<section id="setup">
+ <section class="hero">
+  <div class="hero-art"><div id="heroArena" class="art-tile"></div></div>
+  <div class="hero-content"><div class="section-kicker" id="heroKicker">MORTAL ORDER / JORDAN</div><h2 id="heroTitle">THE ARENA<br>AWAITS.</h2><p id="heroCopy">Choose your fighter. Enter the battleground.</p><a href="#selection" class="gold-button" id="choose">CHOOSE YOUR FIGHTER <span>↓</span></a></div>
+  <div class="hero-caption" id="heroCaption">PETRA · JORDAN ARENAS</div>
+ </section>
+ <section id="selection" class="selection">
+  <div class="section-heading"><div><span class="section-kicker" id="rosterKicker">THE ROSTER</span><h2 id="rosterTitle">Choose your fighter</h2></div><span id="rosterCount" class="count">20 DESIGNS · 2 PLAYABLE</span></div>
+  <div class="choose-layout"><div id="roster" class="roster" aria-label="Fighter roster"></div>
+   <aside class="versus-panel">
+    <div class="duel"><div class="duel-card"><div class="art-tile duel-portrait" id="playerArt"></div><div class="duel-info"><small id="p1Label">PLAYER 1</small><strong id="playerName">AWS</strong></div></div><span class="vs">VS</span><div class="duel-card"><div class="art-tile duel-portrait" id="opponentArt"></div><div class="duel-info"><small id="p2Label">OPPONENT</small><strong id="opponentName">SEWAR</strong></div></div></div>
+    <div id="selectionMessage" role="status">Aws and Sewar are available in this preview.</div>
+    <div class="formrow"><label id="difficultyLabel" for="difficulty">Opponent</label><select id="difficulty"><option value="easy">CPU · Easy</option><option value="normal" selected>CPU · Normal</option><option value="hard">CPU · Hard</option><option value="local">Local · 2 players</option></select></div>
+    <button class="gold-button" id="start" disabled>START MATCH <span>→</span></button>
+    <div class="small-note" id="stageSelected">ARENA: PETRA</div>
+   </aside>
+  </div>
+ </section>
+ <section class="selection arena-section">
+  <div class="section-heading"><div><span class="section-kicker" id="arenaKicker">THE BATTLEGROUNDS</span><h2 id="arenaTitle">Jordan arenas</h2></div><span class="count" id="arenaCount">10 SELECTABLE ARENAS</span></div>
+  <div id="arenas" class="arenas" aria-label="Arena selection"></div>
+ </section>
+</section>
+<section id="play" hidden>
+ <div class="game-top"><button id="back">← Fighter &amp; arena selection</button><div id="status"><span class="dot"></span> <span id="statusText">READY</span></div></div>
+ <section class="board">
+ <div class="hud"><div class="fighter first"><div class="hud-portrait art-tile" id="hudP1"></div><div class="bars"><div><b id="aws">AWS</b><span id="p1round">○ ○</span></div><div class="health"><i id="p1hp"></i></div><div class="meter"><i id="p1meter"></i></div></div></div><div class="round"><b id="timer">90</b><small id="round">ROUND 1</small></div><div class="fighter second"><div class="hud-portrait art-tile" id="hudP2"></div><div class="bars"><div><b id="sewar">SEWAR</b><span id="p2round">○ ○</span></div><div class="health"><i id="p2hp"></i></div><div class="meter"><i id="p2meter"></i></div></div></div></div>
+ <div class="viewport"><canvas id="game" aria-label="Fighting arena"></canvas><div class="arena-tag"><b id="arena">PETRA</b><span> / JORDAN</span></div><div id="overlay" hidden><div class="overlay-panel"><p class="section-kicker" id="overlayLabel">MATCH</p><h2 id="overlayTitle">Paused</h2><p id="overlayInfo"></p><button class="gold-button" id="resume">RESUME</button></div></div></div>
+ <div class="toolbar"><div id="metrics">ARTWORK RENDERER · FPS —</div><div><button id="pause">Pause</button><button id="restart">Restart</button><button id="sound" aria-pressed="true">Sound on</button><button id="fullscreen">Full screen</button></div></div>
+ </section>
+ <section id="touch" aria-label="Touch controls"><div class="cluster movement"><button data-input="1" aria-label="Left">◀</button><button data-input="2" aria-label="Right">▶</button><button data-input="4" aria-label="Jump">↑</button><button data-input="8" aria-label="Dash">»</button></div><div class="cluster attack"><button data-input="256">BLOCK</button><button data-input="16" aria-label="Light attack">L</button><button data-input="32" aria-label="Heavy attack">H</button><button data-input="64" aria-label="Special attack">S</button><button data-input="128" aria-label="Super attack">U</button></div></section>
+ <section class="details"><div><h3 id="controlsTitle">Controls</h3><p id="controls1">P1: A / D move · W jump · Q dash · J light · K heavy · L special · I super · Shift block</p><p id="controls2">P2: ← / → move · ↑ jump · ↓ dash · 1 / 2 / 3 / 4 attacks · Enter block</p></div><div class="replay-box"><h3 id="replayTitle">Match replay</h3><p id="replayStatus">Local verification only</p><button id="replay" disabled>Verify &amp; export replay</button><button id="importBtn">Import replay</button><input id="import" type="file" accept=".json,application/json" hidden></div></section>
+</section>
+<footer id="footer">MORTAL ORDER · ORIGINAL GAME CONCEPT · VISUAL DEVELOPMENT PREVIEW</footer>
 </main></body></html>

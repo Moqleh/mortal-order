@@ -1,8 +1,14 @@
-# Mortal Order — Jordan Edition
-**V3.3 Sprint 0 / Development Preview**
+# Mortal Order / Jordan Edition
 
-Browser playtest of the original 2.5D fighting game. Start a local match against CPU or a second local player. Aws and Sewar and the Petra environment use temporary geometry. Online features and final artwork are not included; this is not an Alpha release.
+V3.3 visual development preview — original fighting game concept.
 
-The repository contains deployable web build files only. Original creative assets, engineering records and editable source are not published here. All project rights reserved; third-party Babylon.js license and notices are included under third-party/.
+**Play:** https://moqleh.github.io/mortal-order/
 
-GitHub Pages deploys the static files from the main branch.
+- Original roster: 20 character concept portraits; Aws and Sewar playable.
+- Original Jordan arena artwork: 10 selectable backgrounds.
+- Artwork-based fighter sprites, combat effects, Arabic/English UI, CPU difficulty, local two-player mode, desktop/mobile controls.
+- Deterministic 60Hz simulation and offline replay verification.
+
+This is a development preview, not a finished AAA game. The gameplay uses shared rules for the two playable fighters. The 18 remaining fighters, full 3D arenas, skeletal animations, unique move sets and online multiplayer are not yet implemented.
+
+This repository hosts the static build for GitHub Pages. Artwork is supplied by the project owner or derived for the original game project. Third-party notices in `third-party/`.
