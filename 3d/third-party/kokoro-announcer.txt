@@ -1,0 +1,9 @@
+MO / Mortal Order — Jordan Edition | V3.3.2 Announcer
+Speech generated locally with Kokoro-82M (v1.0, Apache-2.0):
+https://huggingface.co/hexgrad/Kokoro-82M
+ONNX runtime wrapper and model release:
+https://github.com/thewh1teagle/kokoro-onnx
+The audio uses a blend of stock am_fenrir and am_onyx voices with original
+sound processing and original percussion. No proprietary commercial game
+audio samples, voice clones, or paid speech API calls were used.
+The site distributes generated speech only, not model weights or voice vectors.
