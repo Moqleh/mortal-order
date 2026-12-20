@@ -1,5 +1,5 @@
 # MO / Mortal Order — Jordan Edition
-V3.4.0 Combat Evolution development preview — Designed by Mohammed Al-Oqleh.
+V3.4.1 Landscape Fullscreen development preview — Designed by Mohammed Al-Oqleh.
 
 **Play:** https://moqleh.github.io/mortal-order/
 
@@ -11,6 +11,7 @@ V3.4.0 Combat Evolution development preview — Designed by Mohammed Al-Oqleh.
 - 20 bilingual signature move sets: fighter-specific special technique, reach and startup, 2–3 stage super choreography, distinct attack cadence, eight themed elemental effects and a named KO finisher. Supers cost 50% energy. Contact-confirmed punch → kick → special → super chaining, combo counters, improved close-range movement and impact weighting; character-aware CPU decisions.
 - Themed KO finishers and victory sequences use existing full-body sprites and transforms, not newly rigged skeletal animations. Four new differentiated impact sounds plus a finishing impact, and improved tactile/mobile arena targeting.
 - Fixed 60Hz Q16.16 simulation. New S0.4 replays verify; previous S0.1/S0.2/S0.3 rules remain available for playback. Automated combat tests cover every fighter's special/super, guard, whiff and genuine low-health KO.
+- Landscape fullscreen for combat: native fullscreen and orientation-lock request where supported, rotated in-page fallback where unavailable, safe-area layout and inverse touch-coordinate mapping. Browser chrome may remain on devices without a native fullscreen API.
 - Local profile, settings, match history, share link and concept store.
 
 This is a development build, not a finished AAA or commercial game. All fighters have distinct artwork and punch/kick poses, with individual tuning. Signature moves use individualized phase timing, techniques, FX and movement on a shared deterministic combat engine. Full bespoke frame-by-frame motion and skeletal animation are not implemented. Online/private matchmaking, ranked, tournament/team, live spectating, cloud accounts and real purchases are not implemented. Story/arcade/gauntlet are local bout sequences, not completed cinematic campaigns. Physical handset audio and performance have not been independently validated.
@@ -18,4 +19,4 @@ This is a development build, not a finished AAA or commercial game. All fighters
 GitHub Pages static build. Third-party notices in `third-party/`.
 
 ## Development
-Node.js 24+: npm ci, npm test, npm run build, npm run preview. See docs/COMBAT-V340.md for the current combat audit, docs/COMBAT-V333.md for the previous combat audit, docs/ANNOUNCER-NEURAL-V332.md for the audio audit and docs/ANNOUNCER-HD-V331.md for the previous arena audit and earlier docs for prior checkpoints. Earlier documentation refers to previous checkpoints. The source and original generated masters are private; the published repository contains static build files.
+Node.js 24+: npm ci, npm test, npm run build, npm run preview. See docs/FULLSCREEN-V341.md for fullscreen validation and docs/COMBAT-V340.md for the current combat audit, docs/COMBAT-V333.md for the previous combat audit, docs/ANNOUNCER-NEURAL-V332.md for the audio audit and docs/ANNOUNCER-HD-V331.md for the previous arena audit and earlier docs for prior checkpoints. Earlier documentation refers to previous checkpoints. The source and original generated masters are private; the published repository contains static build files.

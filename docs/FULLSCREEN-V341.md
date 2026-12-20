@@ -1,0 +1,8 @@
+# V3.4.1 — Mobile landscape fullscreen
+
+- Tap **Full screen** during battle. The game requests native fullscreen with navigation UI hidden, then attempts to lock mobile orientation to landscape. If the browser rejects either API, the fixed game stage automatically rotates in portrait; rotating the device physically removes the CSS rotation. Desktop fullscreen does not force orientation.
+- The battle HUD, canvas, pause, restart, sound, exit and all nine touch controls remain within the visible viewport, with no page scrolling. Safe-area padding protects controls from cutouts on compatible mobile browsers.
+- Direct arena taps and swipes use an inverse coordinate transform in rotated mode. Fullscreen alters presentation only; deterministic simulation and replay versions are unchanged.
+- Exit Full screen or system fullscreen dismissal restores the original page and releases orientation lock. No paid services or external scripts.
+- Validation: 87 automated tests passed. Real Chromium desktop fullscreen, emulated 844×390 landscape, 390×844 portrait fallback, 568×320 compact landscape/320×568 portrait fallback. Browser tests verified button boundaries, viewport fit, touch punch/kick/jump/dash, super energy consumption, pause/resume, native and fallback exit, physical orientation resize, and verified replay export.
+- Native physical-device orientation lock availability depends on OS/browser/iframe permissions. Tested API request and rejection fallback in Chromium emulation, not physical iOS/Android handsets. On browsers without native fullscreen, the game uses the full available viewport; browser chrome cannot be forcibly removed.
