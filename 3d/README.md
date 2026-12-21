@@ -1,8 +1,8 @@
-# MO / Mortal Order · Jordan Edition — V4.0.1 Cinematic
+# MO / Mortal Order · Jordan Edition — V4.0.2 Cinematic
 Designed by Mohammed Al-Oqleh.
 
-The default presentation restores the detailed approved fighter and Jordan arena artwork for all 20 fighters and 10 arenas. Babylon.js renders optional real 3D foreground props on a transparent layer, preserving the original panoramic composition and floor. No photorealistic rigged 3D character models were created. The previous procedural 3D bodies remain explicitly experimental and opt-in under Profile; classic artwork mode is also available. Previous V4 graphics preferences migrate once to the cinematic default. If WebGL is unavailable, the approved artwork renderer continues to work.
+The default presentation uses the detailed approved fighter and Jordan arena artwork for all 20 fighters and 10 arenas, with no procedural stage geometry overlaid on panoramic art. The V4.0.1 hybrid prop mode was withdrawn following visual feedback; previous graphics preferences migrate once to the approved art default. Experimental procedural 3D models are explicitly opt-in under Profile, not production character designs. No photorealistic rigged 3D models have been produced.
 
-Combat, controls, unique powers, AWS Agal, local replays, mobile fullscreen and local installation are retained. The stable root build is unchanged. No paid generation service was used.
+The mobile battle HUD wraps long energy/power status inside each player's column. Combat, powers, AWS Agal, touch controls, fullscreen, local replays and installation are preserved. The stable root build is unchanged. No paid generation service used.
 
-Verification: production build and 136 unit tests pass. Mobile landscape browser smoke test covers JAX versus TARA in Aqaba, migration to cinematic mode and touch punch damage. A physical device test remains outstanding.
+Production build and 136 automated tests passed. Physical device testing remains outstanding.
