@@ -1,5 +1,6 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="description" content="Mortal Order · Jordan Edition · Original Jordan 2.5D fighting game by Mohammed Al-Oqleh"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><title>Mortal Order · Jordan Edition</title>  <script type="module" crossorigin src="./assets/index-DG3aoO3e.js"></script>
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#08090a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="description" content="Mortal Order · Jordan Edition · Original Jordan 2.5D fighting game by Mohammed Al-Oqleh"><link rel="icon" type="image/png" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><link rel="manifest" href="./manifest.webmanifest"><title>Mortal Order · Jordan Edition</title>  <script type="module" crossorigin src="./assets/index-DG3aoO3e-quick-v1.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-CLAOlLMN.css">
+  <link rel="stylesheet" href="./assets/quick-game-v1.css">
 </head>
 <body><main id="app">
 <header class="site-header"><a class="brand" href="#lobby" aria-label="MO Mortal Order – Lobby"><img class="official-logo" src="./art/mo-logo.webp" alt="MO / Mortal Order"><span id="subtitle">JORDAN EDITION</span></a><div class="header-right"><span id="build">V3.6.1 · DEVELOPMENT BUILD</span><a class="guest-chip" href="#profile"><img class="guest-avatar" src="./icon-192.png" alt=""><span id="guestName">Guest</span></a><button id="language">العربية</button></div></header>
@@ -16,12 +17,38 @@
  <span id="installStatus" role="status" aria-live="polite"></span>
 </section>
 <nav class="game-nav" aria-label="Main navigation" id="gameNav">
- <a href="#lobby" data-nav="lobby" data-en="LOBBY" data-ar="الرئيسية">LOBBY</a><a href="#play" data-nav="play" data-en="PLAY" data-ar="العب">PLAY</a><a href="#fighters" data-nav="fighters" data-en="FIGHTERS" data-ar="المقاتلون">FIGHTERS</a><a href="#arenas" data-nav="arenas" data-en="ARENAS" data-ar="الساحات">ARENAS</a><a href="#training" data-nav="training" data-en="TRAINING" data-ar="التدريب">TRAINING</a><a href="#social" data-nav="social" data-en="SOCIAL" data-ar="الأصدقاء">SOCIAL</a><a href="#store" data-nav="store" data-en="STORE" data-ar="المتجر">STORE</a><a href="#profile" data-nav="profile" data-en="PROFILE" data-ar="الملف الشخصي">PROFILE</a>
+ <a href="#quick" data-nav="quick" data-en="QUICK GAME" data-ar="مباراة سريعة">QUICK GAME</a><a href="#lobby" data-nav="lobby" data-en="LOBBY" data-ar="الرئيسية">LOBBY</a><a href="#play" data-nav="play" data-en="MODES" data-ar="الأنماط">MODES</a><a href="#fighters" data-nav="fighters" data-en="FIGHTERS" data-ar="المقاتلون">FIGHTERS</a><a href="#arenas" data-nav="arenas" data-en="ARENAS" data-ar="الساحات">ARENAS</a><a href="#training" data-nav="training" data-en="TRAINING" data-ar="التدريب">TRAINING</a><a href="#social" data-nav="social" data-en="SOCIAL" data-ar="الأصدقاء">SOCIAL</a><a href="#store" data-nav="store" data-en="STORE" data-ar="المتجر">STORE</a><a href="#profile" data-nav="profile" data-en="PROFILE" data-ar="الملف الشخصي">PROFILE</a>
 </nav>
-<section data-page="lobby" id="lobby">
+<section data-page="quick" id="quickGame" class="page-section">
+  <div class="quick-shell">
+    <div class="quick-heading">
+      <h2 data-en="Quick Game" data-ar="مباراة سريعة">Quick Game</h2>
+      <button id="quickStart" type="button" class="gold-button" data-en="START FIGHT →" data-ar="ابدأ القتال ←">START FIGHT →</button>
+    </div>
+    <p id="quickStatus" role="status" aria-live="polite" hidden></p>
+    <div class="quick-duel">
+      <div class="quick-fighter">
+        <div id="quickP1Art" class="art-tile quick-portrait" aria-hidden="true"></div>
+        <label for="quickP1" data-en="PLAYER 1" data-ar="اللاعب الأول">PLAYER 1</label>
+        <select id="quickP1"></select>
+      </div>
+      <span class="quick-vs" aria-hidden="true">VS</span>
+      <div class="quick-fighter">
+        <div id="quickP2Art" class="art-tile quick-portrait" aria-hidden="true"></div>
+        <label for="quickP2" data-en="OPPONENT" data-ar="الخصم">OPPONENT</label>
+        <select id="quickP2"></select>
+      </div>
+    </div>
+    <div class="quick-options">
+      <div><label for="quickArena" data-en="ARENA" data-ar="الساحة">ARENA</label><select id="quickArena"></select></div>
+      <div><label for="quickDifficulty" data-en="DIFFICULTY / MODE" data-ar="الصعوبة / النمط">DIFFICULTY / MODE</label><select id="quickDifficulty"><option value="easy" data-en="CPU · Easy" data-ar="كمبيوتر · سهل">CPU · Easy</option><option value="normal" selected data-en="CPU · Normal" data-ar="كمبيوتر · متوسط">CPU · Normal</option><option value="hard" data-en="CPU · Hard" data-ar="كمبيوتر · صعب">CPU · Hard</option><option value="local" data-en="Local · 2 players" data-ar="محلي · لاعبان">Local · 2 players</option></select></div>
+    </div>
+  </div>
+</section>
+<section data-page="lobby" id="lobby" hidden>
  <section class="lobby-hero">
   <div class="lobby-bg"></div><div class="lobby-shade"></div><div class="lobby-character hero-aws" aria-hidden="true"></div><div class="lobby-character hero-sewar" aria-hidden="true"></div>
-  <div class="lobby-copy"><img src="./art/mo-logo.webp" alt="MO / Mortal Order" class="hero-logo"><p class="hero-edition">JORDAN EDITION</p><h2 id="heroTitle" data-en="THE ORDER BEGINS" data-ar="بداية النظام">THE ORDER BEGINS</h2><p id="heroCopy" data-en="Choose any of 20 fighters and battle across ten Jordanian landmarks." data-ar="اختر أيًا من 20 مقاتلًا وتنافس في عشر ساحات أردنية تاريخية.">Choose any of 20 fighters and battle across ten Jordanian landmarks.</p><div class="hero-actions"><a href="#play" class="gold-button" data-en="PLAY NOW →" data-ar="العب الآن ←">PLAY NOW →</a><a href="#training" class="outline-action" data-en="TRAINING" data-ar="التدريب">TRAINING</a></div></div>
+  <div class="lobby-copy"><img src="./art/mo-logo.webp" alt="MO / Mortal Order" class="hero-logo"><p class="hero-edition">JORDAN EDITION</p><h2 id="heroTitle" data-en="THE ORDER BEGINS" data-ar="بداية النظام">THE ORDER BEGINS</h2><p id="heroCopy" data-en="Choose any of 20 fighters and battle across ten Jordanian landmarks." data-ar="اختر أيًا من 20 مقاتلًا وتنافس في عشر ساحات أردنية تاريخية.">Choose any of 20 fighters and battle across ten Jordanian landmarks.</p><div class="hero-actions"><a href="#quick" class="gold-button" data-en="PLAY NOW →" data-ar="العب الآن ←">PLAY NOW →</a><a href="#training" class="outline-action" data-en="TRAINING" data-ar="التدريب">TRAINING</a></div></div>
   <div class="hero-caption" data-en="PETRA · JORDAN" data-ar="البتراء · الأردن">PETRA · JORDAN</div>
  </section>
  <div class="lobby-summary"><div><span data-en="FIGHTER ROSTER" data-ar="قائمة المقاتلين">FIGHTER ROSTER</span><strong>20</strong><small data-en="All 20 playable" data-ar="جميع المقاتلين متاحون">All 20 playable</small></div><div><span data-en="JORDAN ARENAS" data-ar="ساحات الأردن">JORDAN ARENAS</span><strong>10</strong><small data-en="All backgrounds selectable" data-ar="جميع الخلفيات متاحة">All backgrounds selectable</small></div><div><span data-en="YOUR LOCAL RECORD" data-ar="سجلك المحلي">YOUR LOCAL RECORD</span><strong id="lobbyRecord">0 / 0</strong><small data-en="Wins / matches" data-ar="فوز / مباريات">Wins / matches</small></div></div>
