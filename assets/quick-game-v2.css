@@ -1,0 +1,89 @@
+/* V3.6.2 · Fast path and combat readability */
+#quickGame{padding:5px 0 16px}
+#quickGame .quick-shell{max-width:760px;margin:auto;padding:clamp(14px,3vw,25px);border:1px solid #89683e;background:linear-gradient(145deg,#21180f,#0d0d0f 58%,#121a1b);box-shadow:0 12px 36px #0008}
+#quickGame .quick-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px}
+#quickGame h2{margin:0;color:#f7e6c7;font:bold clamp(22px,4vw,35px)/1.1 Georgia}
+#quickStart{min-height:48px;justify-content:center;white-space:nowrap;flex:0 0 auto;padding:13px 24px;border-radius:4px}
+#quickStart:disabled{opacity:.7}
+#quickStatus{margin:8px 0 14px;color:#e9cf9d;font-size:13px}
+#quickGame .quick-duel{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
+#quickGame .quick-fighter{display:flex;flex-direction:column;gap:6px;min-width:0;background:#0a0b0cec;border:1px solid #5f482d;padding:11px;border-radius:5px}
+#quickGame .quick-portrait{width:min(100%,170px);margin:0 auto 3px;border:1px solid #8a6b49;border-radius:4px}
+#quickGame .quick-vs{font:bold italic clamp(19px,4vw,36px) Georgia;color:#efbb60;text-shadow:0 2px 7px #000}
+#quickGame label{display:block;color:#d9bd88;font-size:11px;letter-spacing:.05em;font-weight:800}
+#quickGame .fighter-role{display:block;color:#e7c58a;font-size:10px;line-height:1.2;font-weight:700;min-height:12px}
+#quickGame select{display:block;width:100%;max-width:none;min-width:0;min-height:42px;border:1px solid #7b6543;border-radius:4px;background:#101316;color:#f4e7d2;padding:8px;font:600 14px system-ui,sans-serif;cursor:pointer}
+#quickGame .quick-options{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px}
+#quickGame .quick-options label{margin-bottom:5px}
+#quickGame button:focus-visible,#quickGame select:focus-visible,#moMore:focus-visible,#moMorePanel a:focus-visible{outline:2px solid #f8d17b;outline-offset:2px}
+/* Only the three high-frequency destinations are shown without opening More. */
+#gameNav{position:relative;overflow:visible;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:0;margin-bottom:10px;box-shadow:none}
+#gameNav a,#moMore{min-width:0;padding:12px 6px;font:800 clamp(10px,1.35vw,13px)/1.2 Arial,Tahoma,sans-serif;letter-spacing:.035em;text-align:center;white-space:nowrap}
+#moMore{background:#191714;border:0;border-bottom:2px solid transparent;color:#d8c6a6}
+#moMore[aria-expanded="true"],#moMore.active{border-color:#dfb86c;color:#ffe4a0;background:#3a2a18}
+#moMorePanel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:0 0 12px;padding:9px;border:1px solid #6e5739;border-radius:5px;background:#121213;position:relative;z-index:12}
+#moMorePanel[hidden]{display:none}
+#moMorePanel a,#moMorePanel button{display:block;color:#e6d5b4;background:#201a13;border:1px solid #725a38;text-align:center;font-size:11px;padding:12px 6px;font-weight:700;border-radius:4px}
+#moMorePanel a.active{color:#ffe2a1;border-color:#dcb266}
+#moMorePanel button[hidden]{display:none}
+#installBanner{margin-block:0 9px}
+#installDismiss{padding:8px 10px;background:#171717;border:1px solid #6c5a43;font-size:11px;min-height:34px}
+#installBanner .install-row{gap:7px}
+/* Guard pressure is a small bar, while critical combat events appear briefly. */
+.hud .bars .mo-guard{height:3px;overflow:hidden;background:#30323b;border:0;border-radius:3px;margin-top:3px}
+.mo-guard i{display:block;height:100%;width:0;background:#c9a361;transition:width .1s linear}
+.mo-guard.danger i{background:#ef725e}
+.fighter.second .mo-guard i{margin-left:auto}
+.mo-chain{display:block;font-size:9px;line-height:1;color:#a8ebda;margin-top:3px;font-weight:800}
+.fighter.second .mo-chain{text-align:right}
+.mo-chain[hidden],.mo-guard[hidden],#moCombatSignal[hidden]{display:none}
+.mo-signal{position:absolute;top:21%;left:50%;transform:translateX(-50%);max-width:94%;text-align:center;z-index:6;pointer-events:none;color:#fff3ce;background:#10121ce8;border:1px solid #f0be68;box-shadow:0 5px 18px #0009;padding:8px 15px;border-radius:4px;font-size:clamp(12px,2.45vw,26px);font-weight:900;letter-spacing:.03em;white-space:nowrap}
+.mo-signal.perfect-guard{color:#bdf8f1;border-color:#74e0da;background:#10252bed}
+.mo-signal.guard-break{color:#ffd4c7;border-color:#ff8662;background:#2d1514f0}
+.mo-signal.finisher{top:27%;color:#ffe9a8;border-color:#f1bc58}
+#play:not(.show-telemetry) #metrics{display:none}
+.toolbar>div:last-child{flex-wrap:wrap;justify-content:flex-end;margin-inline-start:auto}
+#controlMode{pointer-events:auto;font-size:11px;color:#f1e6cd;background:#191b20;border:1px solid #9c8058;padding:6px 5px;min-height:31px;border-radius:4px;max-width:105px}
+#touch[data-control="simple"] button[data-input="8"],#touch[data-control="simple"] #powerButton,#touch[data-control="simple"] #agalButton,#touch[data-control="gestures"] button[data-input="4"],#touch[data-control="gestures"] button[data-input="8"]{display:none!important}
+#play[data-control="simple"] .attack{flex-wrap:wrap}
+#play[data-control="simple"].expanded-battle #touch .attack{flex-wrap:nowrap;flex:5}
+#play[data-control="simple"].expanded-battle #touch .movement{flex:3}
+#play[data-control="gestures"].expanded-battle #touch .movement{flex:2}
+#play[data-control="buttons"] #game,#play[data-control="simple"] #game{touch-action:manipulation}
+#play[data-control="gestures"] #game{touch-action:none}
+#play.expanded-battle #controlMode{pointer-events:auto;min-height:28px;max-width:87px;font-size:10px;padding:3px 2px}
+#play.expanded-battle .toolbar>div:last-child{margin-inline-start:0}
+@media(max-width:520px){
+ #quickGame .quick-shell{padding:10px}
+ #quickGame .quick-heading{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}
+ #quickStart{width:100%;min-height:46px}
+ #quickGame .quick-duel{gap:5px}
+ #quickGame .quick-fighter{padding:7px;gap:4px}
+ #quickGame .quick-portrait{width:min(100%,102px)}
+ #quickGame .quick-options{gap:7px;margin-top:9px}
+ #quickGame label{font-size:10px;letter-spacing:0}
+ #quickGame select{font-size:12px;padding:7px 4px;min-height:39px}
+ #moMorePanel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #gameNav a,#moMore{font-size:10px;padding:12px 3px;letter-spacing:0}
+ .toolbar>div:last-child{justify-content:center;margin-inline-start:0;width:100%;gap:4px}
+ .toolbar button{font-size:10px;padding:6px}
+ #controlMode{font-size:10px;max-width:82px}
+ .hud .bars .mo-guard{height:3px;margin-top:2px}
+ .mo-chain{font-size:8px}
+ #play.expanded-battle .toolbar>div:last-child{width:auto;flex-wrap:wrap;justify-content:center}
+ #play.expanded-battle .toolbar button{padding:4px 6px}
+}
+@media(max-height:470px) and (orientation:landscape){
+ #quickGame .quick-shell{padding:9px 13px}
+ #quickGame .quick-heading{margin-bottom:6px}
+ #quickGame .quick-portrait{width:min(100%,82px)}
+ #quickGame .quick-fighter{padding:4px}
+ #quickGame .quick-options{margin-top:5px}
+ #quickGame select{min-height:35px;padding:5px}
+}
+#gameNav.in-match{display:none}
+.hud .bars .mo-guard{height:9px;position:relative;border-radius:2px;background:#161920;overflow:hidden}
+.mo-guard i{position:absolute;top:0;left:0;bottom:0;height:auto;opacity:.65}
+.fighter.second .mo-guard i{left:auto;right:0}
+.mo-guard span{position:relative;display:block;font-size:7px;line-height:9px;color:#e6dcc6;padding-inline:3px;font-weight:700;text-align:left}
+.fighter.second .mo-guard span{text-align:right}
