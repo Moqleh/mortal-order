@@ -119,9 +119,9 @@
 
 /* Quick match equipment selector. Keep the two paths available on small screens. */
 #quickGame .mo-kit{display:flex;gap:4px;background:#0b0d10;border:1px solid #766044;padding:3px;border-radius:7px;margin:0 0 12px}
-#quickGame .mo-kit a{display:grid;place-items:center;flex:1;min-height:38px;font-size:14px;font-weight:750;color:#e1d3bd;border-radius:4px;text-decoration:none}
-#quickGame .mo-kit a[aria-current]{background:linear-gradient(110deg,#e9b86f,#ffe1a5);color:#21160b}
-#quickGame .mo-kit a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#quickGame .mo-kit button{border:0;background:transparent;cursor:pointer;padding:4px;display:grid;place-items:center;flex:1;min-height:38px;font-size:14px;font-weight:750;color:#e1d3bd;border-radius:4px;text-decoration:none}
+#quickGame .mo-kit button[aria-pressed="true"]{background:linear-gradient(110deg,#e9b86f,#ffe1a5);color:#21160b}
+#quickGame .mo-kit button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #quickGame .mo-kit-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:0 0 12px}
 .mo-kit-keys span{display:flex;justify-content:center;align-items:center;gap:6px;color:#edbe77}
 .mo-kit-keys b{font-size:13px;color:#f7edda}
@@ -133,4 +133,4 @@
 .mo-armed #play #touch .attack button.active{box-shadow:inset 0 0 0 2px #f2d697}
 @media(pointer:coarse),(max-width:610px){.mo-kit-keys kbd{display:none}.mo-kit-keys span{gap:3px}.mo-kit-keys b{font-size:12px}.mo-kit-keys svg{width:16px}}
 @media(max-width:410px){.mo-kit-keys span{flex-direction:column}.mo-armed #play:not(.expanded-battle) #touch .attack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.mo-armed #play:not(.expanded-battle) #touch .attack button{min-height:42px;width:100%}}
-@media(max-height:490px) and (orientation:landscape){#quickGame .mo-kit{margin-bottom:6px}#quickGame .mo-kit a{min-height:32px}#quickGame .mo-kit-keys{margin-bottom:5px}}
+@media(max-height:490px) and (orientation:landscape){#quickGame .mo-kit{margin-bottom:6px}#quickGame .mo-kit button{min-height:32px}#quickGame .mo-kit-keys{margin-bottom:5px}}
